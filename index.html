@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Will You Be My Valentine?</title>
+  <title>For Komolo ❤️</title>
   <style>
     body {
       height: 100vh;
@@ -22,6 +22,8 @@
       text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
       position: relative;
+      width: 380px;
+      height: 240px;
     }
 
     h1 {
@@ -49,7 +51,7 @@
       color: white;
       position: absolute;
       cursor: not-allowed;
-      pointer-events: none; /* 🔥 makes it unclickable */
+      pointer-events: none; /* unclickable */
     }
 
     .firework, .heart {
@@ -58,24 +60,23 @@
     }
 
     .firework {
-      font-size: 28px;
-      animation: explode 1.4s ease-out forwards;
+      font-size: 30px;
+      animation: explode 1.5s ease-out forwards;
     }
 
     .heart {
-      font-size: 24px;
-      color: red;
+      font-size: 26px;
       animation: floatUp 2s ease-out forwards;
     }
 
     @keyframes explode {
       from { transform: scale(0); opacity: 1; }
-      to   { transform: scale(2); opacity: 0; }
+      to { transform: scale(2); opacity: 0; }
     }
 
     @keyframes floatUp {
       from { transform: translateY(0); opacity: 1; }
-      to   { transform: translateY(-150px); opacity: 0; }
+      to { transform: translateY(-160px); opacity: 0; }
     }
 
     .message {
@@ -88,44 +89,43 @@
 </head>
 <body>
 
-  <div class="card">
-    <h1>Will you be my Valentine? ❤️</h1>
+  <div class="card" id="card">
+    <h1>Komolo, will you be my Valentine? ❤️</h1>
     <button id="yesBtn">Yes 💖</button>
     <button id="noBtn">No 🙈</button>
     <div class="message" id="loveMsg">
-      Yaaay! I love you forever 💕🌹
+      Yaaay Komolo! I love you forever 💕🌹
     </div>
   </div>
 
   <script>
+    const card = document.getElementById("card");
     const noBtn = document.getElementById("noBtn");
     const yesBtn = document.getElementById("yesBtn");
     const msg = document.getElementById("loveMsg");
 
-    // Place No button initially
-    noBtn.style.left = "120px";
-    noBtn.style.top = "80px";
+    // Initial position (always visible)
+    noBtn.style.left = "230px";
+    noBtn.style.top = "140px";
 
-    // Make No button dodge the cursor
-    document.addEventListener("mousemove", (e) => {
-      const rect = noBtn.getBoundingClientRect();
-      const distance = Math.hypot(
-        e.clientX - rect.left,
-        e.clientY - rect.top
-      );
+    // Move No button ONLY on hover, keep inside card
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = card.clientWidth - noBtn.offsetWidth - 10;
+      const maxY = card.clientHeight - noBtn.offsetHeight - 10;
 
-      if (distance < 100) {
-        const x = Math.random() * (window.innerWidth - 100);
-        const y = Math.random() * (window.innerHeight - 60);
-        noBtn.style.left = x + "px";
-        noBtn.style.top = y + "px";
-      }
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
     });
 
-    // Fireworks + hearts on Yes
+    // Yes = fireworks + remove No button
     yesBtn.addEventListener("click", () => {
       msg.style.display = "block";
-      for (let i = 0; i < 30; i++) {
+      noBtn.remove(); // 💖 No disappears ONLY after Yes
+
+      for (let i = 0; i < 35; i++) {
         createFirework();
         createHeart();
       }
@@ -138,7 +138,7 @@
       fw.style.left = Math.random() * window.innerWidth + "px";
       fw.style.top = Math.random() * window.innerHeight + "px";
       document.body.appendChild(fw);
-      setTimeout(() => fw.remove(), 1400);
+      setTimeout(() => fw.remove(), 1500);
     }
 
     function createHeart() {
@@ -146,7 +146,7 @@
       heart.className = "heart";
       heart.textContent = "❤️";
       heart.style.left = Math.random() * window.innerWidth + "px";
-      heart.style.top = window.innerHeight - 50 + "px";
+      heart.style.top = window.innerHeight - 40 + "px";
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 2000);
     }
