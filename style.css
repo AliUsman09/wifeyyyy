@@ -1,0 +1,80 @@
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 40px 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  position: relative;
+  width: 380px;
+  height: 240px;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 30px;
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 20px;
+}
+
+#noBtn {
+  background: #999;
+  color: white;
+  position: absolute;
+  cursor: pointer; /* must allow hover */
+}
+
+.firework, .heart {
+  position: absolute;
+  pointer-events: none;
+}
+
+.firework {
+  font-size: 30px;
+  animation: explode 1.5s ease-out forwards;
+}
+
+.heart {
+  font-size: 26px;
+  animation: floatUp 2s ease-out forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-160px); opacity: 0; }
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 22px;
+  color: #ff4d6d;
+  display: none;
+}
