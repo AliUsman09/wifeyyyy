@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+      position: absolute;
+      cursor: not-allowed;
+      pointer-events: none; /* 🔥 makes it unclickable */
+    }
+
+    .firework, .heart {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .firework {
+      font-size: 28px;
+      animation: explode 1.4s ease-out forwards;
+    }
+
+    .heart {
+      font-size: 24px;
+      color: red;
+      animation: floatUp 2s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from { transform: scale(0); opacity: 1; }
+      to   { transform: scale(2); opacity: 0; }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to   { transform: translateY(-150px); opacity: 0; }
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #ff4d6d;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+    <div class="message" id="loveMsg">
+      Yaaay! I love you forever 💕🌹
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const msg = document.getElementById("loveMsg");
+
+    // Place No button initially
+    noBtn.style.left = "120px";
+    noBtn.style.top = "80px";
+
+    // Make No button dodge the cursor
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const distance = Math.hypot(
+        e.clientX - rect.left,
+        e.clientY - rect.top
+      );
+
+      if (distance < 100) {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+
+    // Fireworks + hearts on Yes
+    yesBtn.addEventListener("click", () => {
+      msg.style.display = "block";
+      for (let i = 0; i < 30; i++) {
+        createFirework();
+        createHeart();
+      }
+    });
+
+    function createFirework() {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.textContent = "🎆";
+      fw.style.left = Math.random() * window.innerWidth + "px";
+      fw.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1400);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight - 50 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+  </script>
+
+</body>
+</html>
